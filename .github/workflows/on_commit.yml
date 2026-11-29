@@ -1,6 +1,6 @@
 name: on_commit
 
-# Generated from plexus-ms/template-repo-turbo: edit the template, never this file.
+# Generated from plexus-ms/tooling, templates/repo-turbo: edit the template, never this file.
 # An app repo's mount for a push to any other branch, check alone (§ 2 PLX-Delivery).
 
 on:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   check:
-    uses: plexus-ms/tooling/.github/workflows/_check.yml@0.131.0
+    uses: plexus-ms/tooling/.github/workflows/_check.yml@0.132.0
     with:
       strategy: ${{ vars.CI_STRATEGY || 'github' }}
       turbo-cache: false
