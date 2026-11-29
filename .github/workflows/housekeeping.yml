@@ -1,6 +1,6 @@
 name: housekeeping
 
-# Generated from plexus-ms/template-repo-turbo: edit the template, never this file.
+# Generated from plexus-ms/tooling, templates/repo-turbo: edit the template, never this file.
 # The retention of the candidates this repo leaves in the forge's registry (§ 8 PLX-Delivery).
 
 on:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   housekeeping:
-    uses: plexus-ms/tooling/.github/workflows/_housekeeping.yml@0.131.0
+    uses: plexus-ms/tooling/.github/workflows/_housekeeping.yml@0.132.0
     with:
       strategy: ${{ vars.CI_STRATEGY || 'github' }}
       registry: ghcr
