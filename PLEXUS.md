@@ -1,6 +1,6 @@
 ---
-version: 0.132.0
-templates: [repo-turbo]
+version: 0.133.0
+templates: [repo-turbo, updates]
 tenant: plexus
 publishes_packages: false
 private_packages_scope: ''
