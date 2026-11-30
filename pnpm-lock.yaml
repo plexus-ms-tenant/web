@@ -217,8 +217,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/brand
       '@plexus-ms/std':
-        specifier: ^0.2.2
-        version: 0.2.2
+        specifier: ^0.2.3
+        version: 0.2.3
       '@shikijs/rehype':
         specifier: ^4.6.0
         version: 4.6.0
@@ -692,8 +692,8 @@ packages:
   '@plexus-ms/config@0.120.0':
     resolution: {integrity: sha512-ls1xQimlVE3l7n9bxtLUKnMLeE3tPmbt5gfmKjjCMvYHVlWkBB7uLRjt174Wrhd2sxPX/KTxwD+dLSZyBL2P1g==}
 
-  '@plexus-ms/std@0.2.2':
-    resolution: {integrity: sha512-7xFvS0rk07lhVgnuoNVCg4znsUc1BH31pRmtxtMaW5DPeylmvuj+tX/TS78CdFGb5C5aZ41OECg/nKJRt9MHkw==}
+  '@plexus-ms/std@0.2.3':
+    resolution: {integrity: sha512-VBHPEdD3CAdZiwYhUXcierkWo8FcgG/FyUOZL4gAxh9X5kK+8qnXSEQsWl/HPwypklFI5ha/TqOlO+Ru5cNgBQ==}
 
   '@react-aria/focus@3.22.1':
     resolution: {integrity: sha512-CPxtkyrBi/HYY5P3lE/57sQ6qfa0lN8E55TOm89H0kNGv0lKt+/0zP7lWERzBjRr5IxBVrQX4gFEowBN52LPaA==}
@@ -2328,7 +2328,7 @@ snapshots:
 
   '@plexus-ms/config@0.120.0': {}
 
-  '@plexus-ms/std@0.2.2':
+  '@plexus-ms/std@0.2.3':
     dependencies:
       clsx: 2.1.1
       tailwind-merge: 3.7.1
