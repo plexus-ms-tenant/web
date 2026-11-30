@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Generated from plexus-ms/tooling, templates/app-nextjs.
 # The image build of a Next.js standalone app in the monorepo, from its root or a pruned context (PLX-App/Dockerfile).
-FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS builder
+FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS builder
 ARG APP
 WORKDIR /repo
 ENV CI=1
@@ -24,7 +24,7 @@ ARG BUILD_HASH
 RUN --mount=type=secret,id=next-server-actions-encryption-key,env=NEXT_SERVER_ACTIONS_ENCRYPTION_KEY \
     BUILD_HASH=${BUILD_HASH} pnpm --filter "{./apps/${APP}}..." run build
 
-FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runner
+FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS runner
 ARG APP
 WORKDIR /repo
 ENV NODE_ENV=production
