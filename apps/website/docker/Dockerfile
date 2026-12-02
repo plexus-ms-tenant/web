@@ -1,5 +1,5 @@
-# syntax=docker/dockerfile:1
 # Generated from plexus-ms/tooling, templates/app-nextjs.
+<<<<<<< current
 # The image build of a Next.js standalone app in the monorepo, from its root or a pruned context (PLX-App/Dockerfile).
 FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS builder
 ARG APP
@@ -32,8 +32,15 @@ ENV NODE_ENV=production
 COPY --from=builder --chown=node:node /repo/apps/${APP}/.next/standalone ./
 COPY --from=builder --chown=node:node /repo/apps/${APP}/.next/static ./apps/${APP}/.next/static
 COPY --from=builder --chown=node:node /repo/apps/${APP}/public ./apps/${APP}/public
+=======
+# The app's image, the one directory its build leaves copied in as it is (PLX-App/Dockerfile); by hand, on Linux x64 at the repo root: `mise build <app>`, then `docker build --build-arg APP=<app> -f apps/<app>/docker/Dockerfile apps/<app>/.next/standalone`.
+FROM node:24-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c
+ARG APP
+COPY --chown=node:node . /repo
+>>>>>>> new render
 WORKDIR /repo/apps/${APP}
 USER node
 EXPOSE 3000
+ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
 ENTRYPOINT ["node", "server.js"]
