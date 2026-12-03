@@ -7,8 +7,8 @@
  * correctly under a `.dark` scheme when it is loaded.
  */
 import type { CSSProperties } from 'react';
-import { band, crossing, wordmarkX } from './geometry.generated.js';
-import { colors, wordmark } from './tokens.js';
+import { band, crossing, wordmarkX } from './geometry.generated';
+import { colors, wordmark } from './tokens';
 
 const EVENT = `var(--plx-event, ${colors.accent})`;
 const FG_SOFT = `var(--plx-fg-soft, ${colors.inkSoft})`;
