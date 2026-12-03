@@ -1,7 +1,7 @@
 name: on_pr
 
-# Generated from plexus-ms/tooling, templates/repo-turbo: edit the template, never this file.
-# An app repo's pull-request mount, check then verify (§ 2 PLX-Delivery).
+# Generated from templates/repo-turbo of @plexus-ms/cli: edit the template, never this file.
+# On a pull request: the job repo runs test, build and e2e, keeping a failed suite's results; a newer push cancels it.
 
 on:
   pull_request:
@@ -9,28 +9,36 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  actions: read
 
 concurrency:
   group: on_pr-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  check:
-    uses: plexus-ms/tooling/.github/workflows/_check.yml@0.133.0
-    with:
-      strategy: ${{ vars.CI_STRATEGY || 'github' }}
-      turbo-cache: false
-    secrets:
-      op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-
-  verify:
-    needs: check
-    uses: plexus-ms/tooling/.github/workflows/_verify.yml@0.133.0
-    with:
-      strategy: ${{ vars.CI_STRATEGY || 'github' }}
-      registry: ghcr
-      alerts-email: ''
-    secrets:
-      op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+  repo:
+    runs-on: ${{ (vars.CI_STRATEGY || 'github') == 'github' && 'ubuntu-latest' || 'ci-repo' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          cache: ${{ runner.environment == 'github-hosted' }}
+      - id: setup
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: plx-ci setup repo --overlay none
+      - run: mise run test
+      - env:
+          NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: ${{ steps.setup.outputs.server-actions-key }}
+        run: mise run build
+      - id: e2e
+        run: mise run e2e
+      # Each failed suite's test-results/, under the suite's directory name, readable by whoever can read the
+      # repository: as generated each failed test's error, its spec's source and the page's text.
+      - if: ${{ failure() && steps.e2e.conclusion == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-attempt-${{ github.run_attempt }}
+          path: e2e/*/test-results/
+          if-no-files-found: ignore
+          retention-days: 5

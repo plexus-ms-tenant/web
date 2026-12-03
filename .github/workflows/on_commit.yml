@@ -1,7 +1,7 @@
 name: on_commit
 
-# Generated from plexus-ms/tooling, templates/repo-turbo: edit the template, never this file.
-# An app repo's mount for a push to any other branch, check alone (§ 2 PLX-Delivery).
+# Generated from templates/repo-turbo of @plexus-ms/cli: edit the template, never this file.
+# On a push to any branch but main and develop: the job repo runs test, which runs check first; a newer push cancels it.
 
 on:
   push:
@@ -16,10 +16,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    uses: plexus-ms/tooling/.github/workflows/_check.yml@0.133.0
-    with:
-      strategy: ${{ vars.CI_STRATEGY || 'github' }}
-      turbo-cache: false
-    secrets:
-      op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+  repo:
+    runs-on: ${{ (vars.CI_STRATEGY || 'github') == 'github' && 'ubuntu-latest' || 'ci-repo' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          cache: ${{ runner.environment == 'github-hosted' }}
+      - id: setup
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: plx-ci setup repo --overlay none
+      - run: mise run test
