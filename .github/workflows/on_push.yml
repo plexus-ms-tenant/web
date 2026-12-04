@@ -74,7 +74,7 @@ jobs:
       - working-directory: ${{ runner.temp }}
         env:
           MISE_SYSTEM_SHIMS_DIR: ${{ runner.temp }}/mise-system-shims
-        run: mise use -g node@24 'npm:@plexus-ms/cli[allow_low_downloads=true]@0.136.0' 'npm:@plexus-ms/cli-ci[allow_low_downloads=true]@0.136.0'
+        run: mise use -g node@24 'npm:@plexus-ms/cli[allow_low_downloads=true]@0.137.0' 'npm:@plexus-ms/cli-ci[allow_low_downloads=true]@0.137.0'
       - id: setup
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
