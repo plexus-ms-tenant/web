@@ -8,8 +8,8 @@ node = "24"
 hk = "latest"
 # The plx pins are written with each Plexus version, never by the update bot (§ 1 PLX-Updates);
 # allow_low_downloads only waives npm's young-package heuristics.
-"npm:@plexus-ms/cli" = { version = "0.136.0", allow_low_downloads = true }
-"npm:@plexus-ms/cli-ci" = { version = "0.136.0", allow_low_downloads = true }
+"npm:@plexus-ms/cli" = { version = "0.138.0", allow_low_downloads = true }
+"npm:@plexus-ms/cli-ci" = { version = "0.138.0", allow_low_downloads = true }
 
 [settings]
 # Not a version source: it lets config_roots match a project without a mise config of its own,
@@ -137,24 +137,14 @@ fi
 
 [tasks.publish]
 depends = ["install"]
-description = "Publish what the repo ships: the publish script of each app or package, after its own build, never cached"
-usage = 'arg "[name]" help="App or package to publish, by its directory name under apps/ or packages/ (e.g. my-app, defaults to all)"'
-# Each project's own publish script puts its artifact in a registry; a project without one publishes nothing. Turbo
-# runs it after the build of the same project, and no other verb runs.
+description = "Publish what the repo ships: each project's publish script after its build, then every app's image; a name is accepted and ignored"
+usage = 'arg "[name]" hide=#true'
+# Turbo builds every project and runs the publish script of each that has one, never cached, and no other verb. Then
+# plx-ci image makes the image of every app from what its build left, here, outside any Turbo task, where the
+# environment holds every variable a build's hash reads. No name: an app outside a filter would be imaged unbuilt.
 run = '''
-dir=
-if [ -n "${usage_name:-}" ]; then
-  case $usage_name in
-    */* | . | ..) echo "publish: $usage_name is not a directory name under apps/ or packages/" >&2; exit 1 ;;
-  esac
-  for root in apps packages; do
-    [ -f "$root/$usage_name/package.json" ] || continue
-    [ -z "$dir" ] || { echo "publish: $usage_name is both apps/$usage_name and packages/$usage_name; rename one to scope by name" >&2; exit 1; }
-    dir=$root/$usage_name
-  done
-  [ -n "$dir" ] || { echo "publish: no app or package $usage_name under apps/ or packages/" >&2; exit 1; }
-fi
-./turbow trusted run publish ${dir:+--filter="{./$dir}"}
+./turbow trusted run publish
+plx-ci image
 '''
 
 [tasks.install]

@@ -1,5 +1,5 @@
 ---
-version: 0.136.0
+version: 0.138.0
 templates: [repo-turbo, updates]
 tenant: plexus
 publishes_packages: false
@@ -11,4 +11,5 @@ update_max_age: 7
 ci_service_account: true
 postgres: ""
 turbo_cache_host: ""
+repo: web
 ---
