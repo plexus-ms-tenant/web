@@ -12,5 +12,8 @@ ci_service_account: true
 postgres: ""
 turbo_cache_host: ""
 repo: web
-environments: {}
+environments:
+  production:
+    promotes_from: main
+    auto_promote: true
 ---
