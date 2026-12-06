@@ -1,5 +1,5 @@
 ---
-version: 0.138.0
+version: 0.139.1
 templates: [repo-turbo, updates]
 tenant: plexus
 publishes_packages: false
@@ -12,4 +12,8 @@ ci_service_account: true
 postgres: ""
 turbo_cache_host: ""
 repo: web
+environments:
+  production:
+    promotes_from: main
+    auto_promote: true
 ---
