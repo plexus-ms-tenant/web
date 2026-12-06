@@ -4,4 +4,4 @@ host: plexus@51.68.107.4:2102
 hostname: plexus-ms.org
 env: {}
 secrets:
-  REVALIDATE_TOKEN: op://plexus/website-revalidate/credential
+  REVALIDATE_TOKEN: op://plexus-ms-tenant-ci/website-revalidate/credential
