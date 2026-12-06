@@ -11,5 +11,5 @@ update_max_age: 7
 ci_service_account: true
 postgres: ""
 turbo_cache_host: ""
-repo: ""
+repo: web
 ---

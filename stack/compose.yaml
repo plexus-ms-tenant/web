@@ -1,0 +1,28 @@
+# Generated from plexus-ms/tooling, templates/stack, once: every service of the stack (PLX-Stack), its own from then on.
+# Its images are under ghcr.io/plexus-ms-tenant, where the repo's pipeline pushes: the forge organisation that owns the repo.
+services:
+  website:
+    image: ghcr.io/plexus-ms-tenant/website:${PLEXUS_TAG:?set by the deploy}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    env_file:
+      - path: .env
+      - path: .env.secret
+        required: false
+    ports:
+      - "127.0.0.1:${PLEXUS_LOOPBACK_PORT:?set by the platform playbook}:3000"
+    labels:
+      plexus.tenant: plexus
+    # The /healthz of app-nextjs; an app of another kind names its own.
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 1s
