@@ -8,8 +8,10 @@ node = "24"
 hk = "latest"
 # The plx pins are written with each Plexus version, never by the update bot (§ 1 PLX-Updates);
 # allow_low_downloads only waives npm's young-package heuristics.
-"npm:@plexus-ms/cli" = { version = "0.138.0", allow_low_downloads = true }
-"npm:@plexus-ms/cli-ci" = { version = "0.138.0", allow_low_downloads = true }
+"npm:@plexus-ms/cli" = { version = "0.139.1", allow_low_downloads = true }
+"npm:@plexus-ms/cli-ci" = { version = "0.139.1", allow_low_downloads = true }
+# What plx-ci image makes the image of a version with, in the registry, from the image of its build: no build, no layer moved.
+crane = "0.22"
 
 [settings]
 # Not a version source: it lets config_roots match a project without a mise config of its own,
@@ -26,10 +28,6 @@ PLX_TURBO_CACHE_HOST = ""
 # Turbo hashes these where a turbo.json declares them: the platform on an app's build only, and never in the
 # root's env or globalEnv, which would move the hash of every task; the major in the root's env of test and e2e.
 PLX_PLATFORM = "{{ os() }}-{{ arch() }}"
-
-[tasks.promote]
-description = "Promote staging to prod: fast-forward main to what is on develop (§ 3 PLX-Delivery); refused unless it is a fast-forward"
-run = 'git fetch -q origin && git push origin origin/develop:refs/heads/main'
 
 [tasks.dev]
 depends = ["install"]
