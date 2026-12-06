@@ -5,7 +5,7 @@ name: on_commit
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: [env/production]
     # No paths filter: every push gets a run, so that whatever waits for a run of a push, a promotion among it, finds one.
 
 permissions:

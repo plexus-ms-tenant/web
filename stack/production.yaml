@@ -1,0 +1,7 @@
+# The environment `production` of this stack (PLX-Stack).
+# `host` is `[user@]address[:port]`; `env` holds the values the compose file reads, `secrets` one `op://` pointer per secret.
+host: plexus@51.68.107.4:2102
+hostname: plexus-ms.org
+env: {}
+secrets:
+  REVALIDATE_TOKEN: op://plexus/website-revalidate/credential
