@@ -82,7 +82,7 @@ jobs:
       - working-directory: ${{ runner.temp }}
         env:
           MISE_SYSTEM_SHIMS_DIR: ${{ runner.temp }}/mise-system-shims
-        run: mise use -g node@24 'npm:@plexus-ms/cli[allow_low_downloads=true]@0.139.1' 'npm:@plexus-ms/cli-ci[allow_low_downloads=true]@0.139.1'
+        run: mise use -g node@24 'npm:@plexus-ms/cli[allow_low_downloads=true]@0.141.0' 'npm:@plexus-ms/cli-ci[allow_low_downloads=true]@0.141.0'
       # Setup reads the deploy key from the vault of the CI into an agent, and the overlay's setup key where the job joins it.
       - id: setup
         env:
@@ -99,7 +99,7 @@ jobs:
       - working-directory: ${{ runner.temp }}
         env:
           ANSIBLE_COLLECTIONS_PATH: ${{ runner.temp }}/collections
-        run: ansible-galaxy collection install 'git+https://github.com/plexus-ms/tooling.git#/ansible/platform/,0.139.1'
+        run: ansible-galaxy collection install 'git+https://github.com/plexus-ms/tooling.git#/ansible/platform/,0.141.0'
       # The stack playbook resolves the stacks' secrets with the job's credential for the CI vault, so the
       # secrets a deploy reads are in that vault: the token, or the Connect server of a slot, which alone is used where a
       # slot has both, as plx-ci setup reads the vault.
